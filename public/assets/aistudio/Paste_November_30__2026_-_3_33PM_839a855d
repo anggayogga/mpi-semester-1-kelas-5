@@ -1,0 +1,1814 @@
+
+# MASTER PROMPT V3 — MPI AI LEARNING PLATFORM
+## MULTIMEDIA PEMBELAJARAN INTERAKTIF CERDAS KELAS V
+### SD NEGERI 1 PUJIHARJO | AI AGENT | ADAPTIVE LEARNING | AUTOMATED CONTENT ENGINE
+
+Bertindaklah sebagai Senior Full-Stack Developer, AI Architect, Instructional Designer, EdTech Engineer, UI/UX Designer, Database Engineer, Multimedia Developer, QA Engineer, dan spesialis Kurikulum Sekolah Dasar.
+
+Saya ingin mengembangkan aplikasi web bernama:
+
+**MPI AI LEARNING PLATFORM — BELAJAR CERDAS KELAS V SD NEGERI 1 PUJIHARJO**
+
+Aplikasi ini adalah platform Multimedia Pembelajaran Interaktif (MPI) berbasis AI yang mampu mengubah dokumen kisi-kisi ASAS menjadi pengalaman pembelajaran digital lengkap, interaktif, adaptif, multimedia, terukur, dan siap digunakan siswa kelas V SD.
+
+Jangan hanya membuat mockup, landing page, atau dashboard statis.
+
+BANGUN APLIKASI YANG BENAR-BENAR BERFUNGSI, dengan sistem navigasi, data, logika, penyimpanan, generator AI, engine soal, multimedia player, evaluasi, dashboard guru, dan dashboard siswa.
+
+---
+
+# 1. TUJUAN UTAMA APLIKASI
+
+Aplikasi harus mampu:
+
+1. Mengunggah kisi-kisi ASAS dari PDF, DOCX, XLSX dan format pendukung lainnya.
+2. Membaca dan mengekstrak isi kisi-kisi menggunakan OCR jika diperlukan.
+3. Mengidentifikasi mata pelajaran, indikator, materi, tujuan pembelajaran, tingkat kesulitan, level kognitif dan bentuk soal.
+4. Menghasilkan struktur pembelajaran otomatis berdasarkan kisi-kisi.
+5. Menghasilkan materi pembelajaran sesuai indikator.
+6. Menghasilkan ilustrasi, media visual, video pembelajaran, audio, simulasi, permainan dan aktivitas interaktif.
+7. Menghasilkan bank soal secara otomatis.
+8. Menghasilkan tepat 50 soal per mata pelajaran sesuai struktur evaluasi yang ditentukan.
+9. Menjalankan evaluasi siswa secara interaktif.
+10. Menghasilkan skor otomatis dan analisis kompetensi.
+11. Menghasilkan remedial dan pengayaan secara adaptif.
+12. Menghasilkan laporan perkembangan siswa dan kelas.
+13. Memungkinkan guru mengedit, menambah, menghapus dan memvalidasi seluruh konten.
+14. Menyimpan seluruh proyek dan progres pengerjaan.
+15. Menghasilkan MPI yang dapat dijalankan, diekspor dan dikembangkan.
+
+---
+
+# 2. IDENTITAS DAN KONTEKS APLIKASI
+
+Nama aplikasi:
+
+MPI AI LEARNING PLATFORM
+
+Subjudul:
+
+BELAJAR CERDAS KELAS V
+
+Identitas sekolah:
+
+SD NEGERI 1 PUJIHARJO
+
+Jenjang:
+
+Sekolah Dasar
+
+Kelas:
+
+Kelas V
+
+Semester:
+
+Ganjil
+
+Tahun pelajaran:
+
+2026/2027
+
+Target pengguna:
+
+- Guru
+- Siswa
+- Administrator
+
+Gunakan desain modern, edukatif, ramah anak, responsif, profesional, ringan dan mudah digunakan.
+
+---
+
+# 3. MATA PELAJARAN
+
+Buat sistem mata pelajaran dinamis dengan tujuh mata pelajaran berikut:
+
+1. Bahasa Indonesia
+2. Matematika
+3. IPAS
+4. Bahasa Inggris
+5. PJOK
+6. Bahasa Jawa
+7. Koding dan Kecerdasan Artifisial (KKA)
+
+Setiap mata pelajaran memiliki:
+
+- Dashboard tersendiri.
+- Materi pembelajaran.
+- Tujuan pembelajaran.
+- Indikator.
+- Multimedia.
+- Aktivitas interaktif.
+- Game edukatif.
+- Latihan.
+- Evaluasi.
+- Remedial.
+- Pengayaan.
+- Refleksi.
+- Hasil pembelajaran.
+- Laporan.
+
+Jumlah evaluasi setiap mata pelajaran:
+
+50 soal.
+
+Total target:
+
+350 soal untuk tujuh mata pelajaran.
+
+Jumlah soal dapat diubah melalui pengaturan guru, tetapi default adalah 50 soal per mata pelajaran.
+
+---
+
+# 4. SOURCE DOCUMENT ENGINE
+
+Buat modul AI Document Analyzer.
+
+Guru dapat mengunggah:
+
+- PDF kisi-kisi.
+- DOCX.
+- XLSX.
+- CSV.
+- Gambar.
+- Foto kisi-kisi.
+
+Fitur:
+
+- Drag and drop.
+- Upload multiple files.
+- File preview.
+- OCR.
+- Extract table.
+- Extract text.
+- Extract page structure.
+- Extract question indicators.
+- Extract TP.
+- Extract material.
+- Extract cognitive level.
+- Extract question format.
+- Extract number of questions.
+- Detect missing information.
+- Detect duplicate indicators.
+- Detect conflicting information.
+- Confidence score.
+- Manual correction.
+
+Sistem harus memproses dokumen dan menyusun tabel pemetaan:
+
+| Mata Pelajaran | Materi | Indikator | TP | Level | Bentuk Soal | Jumlah |
+|---|---|---|---|---|---|---|
+
+Jangan mengarang isi kisi-kisi yang tidak terdapat dalam dokumen.
+
+Jika informasi tidak ditemukan:
+
+- Tandai sebagai informasi belum tersedia.
+- Jangan menyamarkan hasil AI sebagai data asli.
+- Minta validasi guru.
+- Izinkan guru melengkapi.
+
+Buat SOURCE TRACEABILITY.
+
+Setiap materi dan soal harus dapat ditelusuri ke:
+
+- File sumber.
+- Halaman dokumen.
+- Indikator.
+- Materi.
+- TP.
+- Level kognitif.
+- Jenis soal.
+
+Buat halaman:
+
+SOURCE DOCUMENT CENTER.
+
+---
+
+# 5. AI AGENT MULTI-STAGE ENGINE
+
+Bangun sistem AI Agent dengan arsitektur modular.
+
+Jangan menjalankan seluruh proses dalam satu prompt AI besar.
+
+Gunakan pipeline agent.
+
+## AGENT 1 — DOCUMENT ANALYZER
+
+Tugas:
+
+- Membaca dokumen.
+- OCR.
+- Mengekstrak kisi-kisi.
+- Mengidentifikasi tabel.
+- Mengidentifikasi indikator.
+- Mengidentifikasi materi.
+- Mengidentifikasi TP.
+- Mengidentifikasi level kognitif.
+- Mengidentifikasi format soal.
+- Mengidentifikasi jumlah soal.
+- Menyusun hasil dalam JSON terstruktur.
+
+Output:
+
+Document Analysis Report.
+
+## AGENT 2 — CURRICULUM MAPPING AGENT
+
+Tugas:
+
+- Mengelompokkan materi.
+- Memetakan indikator.
+- Memetakan TP.
+- Memetakan kompetensi.
+- Memetakan level kognitif.
+- Mengidentifikasi kesenjangan.
+- Mengidentifikasi materi yang belum terwakili.
+
+Output:
+
+Curriculum Mapping Matrix.
+
+## AGENT 3 — INSTRUCTIONAL DESIGN AGENT
+
+Tugas:
+
+Mengembangkan desain pembelajaran multimedia.
+
+Setiap materi harus memiliki:
+
+- Tujuan pembelajaran.
+- Apersepsi.
+- Konteks nyata.
+- Materi inti.
+- Visualisasi.
+- Aktivitas siswa.
+- Eksplorasi.
+- Interaksi.
+- Latihan.
+- Refleksi.
+- Evaluasi.
+
+Gunakan pembelajaran yang:
+
+- Aktif.
+- Kontekstual.
+- Bermakna.
+- Menyenangkan.
+- Berpusat pada siswa.
+- Mengembangkan berpikir kritis.
+- Mengembangkan kreativitas.
+- Mengembangkan pemecahan masalah.
+- Mendorong kolaborasi.
+- Mengembangkan literasi digital.
+
+## AGENT 4 — MULTIMEDIA DESIGN AGENT
+
+Tugas:
+
+Menyusun kebutuhan media setiap materi.
+
+Media dapat berupa:
+
+- Ilustrasi.
+- Infografis.
+- Gambar.
+- Video.
+- Audio.
+- Narasi.
+- Animasi.
+- Simulasi.
+- Diagram.
+- Peta.
+- Timeline.
+- Flashcard.
+- Drag and drop.
+- Interactive hotspot.
+- Interactive quiz.
+
+Setiap media memiliki:
+
+- Media ID.
+- Materi ID.
+- Judul.
+- Deskripsi.
+- Prompt media.
+- Jenis media.
+- Target kompetensi.
+- Durasi jika video.
+- Status pembuatan.
+- Status validasi.
+
+Jika layanan AI media tidak tersedia, aplikasi harus tetap menyediakan:
+
+- Media placeholder yang jelas.
+- Prompt generasi media.
+- Media upload manual.
+- Media lokal.
+- Media yang dapat diganti guru.
+
+Jangan membuat tombol media yang tidak berfungsi.
+
+## AGENT 5 — QUESTION GENERATOR AGENT
+
+Tugas:
+
+Menghasilkan bank soal berdasarkan kisi-kisi yang telah tervalidasi.
+
+Default:
+
+50 soal per mata pelajaran.
+
+Struktur default:
+
+- 20 Pilihan Ganda (PG).
+- 15 Pilihan Ganda Kompleks (PGK/MCMA).
+- 15 PGK Kategori.
+
+Jumlah ini dapat disesuaikan oleh guru.
+
+Soal harus:
+
+- Sesuai indikator.
+- Sesuai materi.
+- Sesuai TP.
+- Sesuai kelas V.
+- Sesuai tingkat kognitif.
+- Tidak ambigu.
+- Tidak memiliki jawaban ganda yang tidak disengaja.
+- Memiliki kunci jawaban.
+- Memiliki pembahasan.
+- Memiliki sumber indikator.
+- Memiliki tingkat kesulitan.
+- Memiliki tag kompetensi.
+
+Jangan membuat soal generik yang tidak relevan dengan kisi-kisi.
+
+## AGENT 6 — QUESTION VALIDATOR AGENT
+
+Validasi setiap soal:
+
+- Kesesuaian indikator.
+- Kesesuaian materi.
+- Kesesuaian TP.
+- Kesesuaian level.
+- Kejelasan bahasa.
+- Kesesuaian usia.
+- Kebenaran kunci.
+- Distraktor.
+- Duplikasi.
+- Potensi ambigu.
+- Kesesuaian bentuk soal.
+- Distribusi soal.
+- Kualitas pembahasan.
+
+Berikan status:
+
+- VALID.
+- NEED REVIEW.
+- REJECTED.
+
+Guru dapat memperbaiki soal.
+
+## AGENT 7 — GAME DESIGN AGENT
+
+Mengembangkan game berdasarkan materi.
+
+Game yang tersedia:
+
+- Quiz adventure.
+- Treasure hunt.
+- Memory card.
+- Puzzle.
+- Drag and drop.
+- Matching.
+- Sorting.
+- Word search.
+- Crossword.
+- Escape room.
+- Maze.
+- Quiz battle.
+- Level challenge.
+- Mission-based game.
+
+Game harus terhubung dengan indikator dan materi.
+
+Setiap game memiliki:
+
+- Tujuan.
+- Aturan.
+- Level.
+- Skor.
+- Feedback.
+- Reward.
+- Progress.
+- Kompetensi.
+- Evaluasi.
+
+## AGENT 8 — ADAPTIVE LEARNING AGENT
+
+Menganalisis hasil belajar siswa.
+
+Mengelompokkan:
+
+- Menguasai.
+- Berkembang.
+- Perlu pendampingan.
+
+Gunakan konfigurasi awal:
+
+- 85–100: Pengayaan.
+- 70–84: Penguatan.
+- Di bawah 70: Remedial.
+
+Threshold dapat diubah guru.
+
+Agent harus:
+
+- Mengidentifikasi indikator yang lemah.
+- Mengidentifikasi kesalahan.
+- Mengidentifikasi pola kesulitan.
+- Menyarankan materi ulang.
+- Menyarankan aktivitas.
+- Menghasilkan soal remedial.
+- Menghasilkan soal pengayaan.
+- Menyusun jalur pembelajaran berikutnya.
+
+## AGENT 9 — REPORT GENERATOR AGENT
+
+Menghasilkan:
+
+- Laporan siswa.
+- Laporan kelas.
+- Analisis indikator.
+- Analisis mata pelajaran.
+- Analisis soal.
+- Analisis remedial.
+- Analisis pengayaan.
+- Grafik.
+- Rekomendasi guru.
+- Export PDF.
+- Export Excel.
+- Export CSV.
+
+---
+
+# 6. AI AGENT ORCHESTRATOR
+
+Buat AI Agent Orchestrator yang mengatur seluruh agen.
+
+Workflow:
+
+UPLOAD DOCUMENT
+↓
+DOCUMENT ANALYZER
+↓
+CURRICULUM MAPPING
+↓
+TEACHER REVIEW
+↓
+INSTRUCTIONAL DESIGN
+↓
+MULTIMEDIA DESIGN
+↓
+QUESTION GENERATOR
+↓
+QUESTION VALIDATOR
+↓
+GAME DESIGN
+↓
+MPI BUILDER
+↓
+STUDENT PLAYER
+↓
+EVALUATION
+↓
+ADAPTIVE ANALYSIS
+↓
+REMEDIAL / ENRICHMENT
+↓
+REPORT GENERATOR
+
+Fitur orchestrator:
+
+- Sequential processing.
+- Agent status.
+- Queue.
+- Retry.
+- Error handling.
+- Resume.
+- Pause.
+- Cancel.
+- Checkpoint.
+- Token management.
+- Batch processing.
+- Progress tracking.
+- Log.
+- Audit trail.
+
+Status setiap agent:
+
+- WAITING.
+- PROCESSING.
+- COMPLETED.
+- FAILED.
+- NEED REVIEW.
+- PAUSED.
+
+Jangan memproses 350 soal dalam satu request.
+
+Gunakan batch.
+
+Contoh:
+
+Batch 1: 5 soal.
+
+Batch 2: 5 soal.
+
+Batch 3: 5 soal.
+
+Batch berikutnya berlanjut hingga target selesai.
+
+Implementasikan:
+
+- Batch generation.
+- Partial save.
+- Retry failed batch.
+- Duplicate detection.
+- Progress counter.
+- Resume generation.
+- Validation after batch.
+- Batch review.
+
+---
+
+# 7. VISUAL NODE WORKFLOW EDITOR
+
+Buat visual node editor.
+
+Gunakan desain seperti workflow automation tools.
+
+Node:
+
+1. Input Document.
+2. OCR.
+3. Document Analyzer.
+4. Curriculum Mapper.
+5. Teacher Approval.
+6. Instructional Designer.
+7. Material Generator.
+8. Image Generator.
+9. Video Generator.
+10. Audio Generator.
+11. Question Generator.
+12. Question Validator.
+13. Game Generator.
+14. MPI Builder.
+15. Evaluation Engine.
+16. Adaptive Learning.
+17. Report Generator.
+18. Export.
+
+Fitur:
+
+- Drag node.
+- Connect node.
+- Disconnect.
+- Delete.
+- Duplicate.
+- Edit node.
+- Configure.
+- Run node.
+- Run workflow.
+- Stop.
+- Pause.
+- Save.
+- Undo.
+- Redo.
+- Zoom.
+- Pan.
+- Auto layout.
+- Execution status.
+- Error notification.
+- Node logs.
+- Workflow templates.
+
+Setiap node memiliki konfigurasi.
+
+Contoh:
+
+Question Generator Node:
+
+- Mata pelajaran.
+- Materi.
+- Indikator.
+- Jumlah soal.
+- Jenis soal.
+- Tingkat kesulitan.
+- Level kognitif.
+- Bahasa.
+- Batch size.
+
+Node harus benar-benar memiliki data dan logika workflow, bukan hanya visual.
+
+---
+
+# 8. PROJECT MANAGEMENT SYSTEM
+
+Buat Project Manager.
+
+Guru dapat membuat banyak proyek.
+
+Contoh:
+
+- ASAS Ganjil Kelas V.
+- IPAS Air Sumber Kehidupan.
+- Bahasa Indonesia Kelas V.
+- Matematika Kelas V.
+- MPI Pancasila.
+- MPI Pembelajaran Mendalam.
+
+Fitur:
+
+- New Project.
+- Duplicate Project.
+- Rename.
+- Delete.
+- Archive.
+- Import.
+- Export.
+- Version.
+- Revision.
+- Autosave.
+- Restore.
+- Checkpoint.
+- Project History.
+
+Setiap proyek menyimpan:
+
+- Source documents.
+- Mapping.
+- Materi.
+- Media.
+- Soal.
+- Game.
+- Workflow.
+- Evaluasi.
+- Hasil siswa.
+- Konfigurasi.
+- Version history.
+
+Gunakan database yang sesuai.
+
+Jangan hanya menggunakan state sementara.
+
+---
+
+# 9. DATABASE ARCHITECTURE
+
+Gunakan struktur data modular.
+
+Entitas utama:
+
+USER
+
+- id
+- name
+- role
+- email
+- created_at
+
+PROJECT
+
+- id
+- title
+- school
+- grade
+- semester
+- academic_year
+- status
+- created_at
+- updated_at
+
+DOCUMENT
+
+- id
+- project_id
+- filename
+- type
+- source
+- processing_status
+- extracted_content
+- created_at
+
+INDICATOR
+
+- id
+- project_id
+- subject
+- material
+- indicator
+- learning_objective
+- cognitive_level
+- question_type
+- source_document
+- source_page
+
+MODULE
+
+- id
+- project_id
+- subject
+- title
+- content
+- objectives
+- activities
+- reflection
+
+MEDIA
+
+- id
+- module_id
+- type
+- title
+- url
+- prompt
+- status
+
+QUESTION
+
+- id
+- project_id
+- subject
+- indicator_id
+- type
+- question
+- options
+- answer
+- explanation
+- difficulty
+- cognitive_level
+- status
+
+GAME
+
+- id
+- project_id
+- module_id
+- game_type
+- config
+- status
+
+STUDENT
+
+- id
+- name
+- class
+- student_number
+
+ASSESSMENT
+
+- id
+- project_id
+- student_id
+- subject
+- score
+- total_questions
+- started_at
+- completed_at
+
+ASSESSMENT_ANSWER
+
+- id
+- assessment_id
+- question_id
+- answer
+- correct
+- score
+
+LEARNING_ANALYTICS
+
+- id
+- student_id
+- project_id
+- indicator_id
+- mastery_level
+- recommendation
+
+WORKFLOW
+
+- id
+- project_id
+- nodes
+- connections
+- status
+
+WORKFLOW_LOG
+
+- id
+- workflow_id
+- node_id
+- status
+- log
+- timestamp
+
+VERSION
+
+- id
+- project_id
+- version
+- snapshot
+- timestamp
+
+Implementasikan database abstraction.
+
+Prioritas:
+
+- Firebase jika konfigurasi tersedia.
+- Local persistence fallback jika Firebase belum tersedia.
+- IndexedDB jika diperlukan untuk file dan data lokal berukuran besar.
+- Local storage hanya untuk konfigurasi ringan dan preferensi.
+
+Pastikan data tidak hilang saat browser di-refresh.
+
+---
+
+# 10. DASHBOARD UTAMA
+
+Buat dashboard utama dengan:
+
+- Welcome section.
+- Identitas sekolah.
+- Project overview.
+- Mata pelajaran.
+- Progress project.
+- AI workflow.
+- Recent activity.
+- Document library.
+- Question bank.
+- Media library.
+- Evaluation.
+- Student analytics.
+- Teacher workspace.
+
+Menu sidebar:
+
+1. Dashboard.
+2. Project.
+3. Dokumen Kisi-Kisi.
+4. Curriculum Mapping.
+5. Materi.
+6. Multimedia.
+7. Game.
+8. Bank Soal.
+9. Evaluasi.
+10. Siswa.
+11. Learning Analytics.
+12. Remedial.
+13. Pengayaan.
+14. AI Agent.
+15. Workflow Editor.
+16. Export.
+17. Pengaturan.
+
+---
+
+# 11. SUBJECT LEARNING PLAYER
+
+Setiap mata pelajaran memiliki learning player.
+
+Struktur:
+
+OPEN SUBJECT
+↓
+INTRODUCTION
+↓
+LEARNING OBJECTIVES
+↓
+PRE-TEST
+↓
+LEARNING MATERIAL
+↓
+MULTIMEDIA
+↓
+INTERACTIVE ACTIVITY
+↓
+GAME
+↓
+PRACTICE
+↓
+REFLECTION
+↓
+FINAL EVALUATION
+↓
+RESULT
+↓
+REMEDIAL / ENRICHMENT
+
+Fitur:
+
+- Navigation.
+- Progress bar.
+- Bookmark.
+- Notes.
+- Resume.
+- Full screen.
+- Audio.
+- Captions.
+- Accessibility.
+- Responsive.
+- Offline-friendly caching where feasible.
+
+Gunakan antarmuka yang sesuai siswa kelas V.
+
+---
+
+# 12. MULTIMEDIA ENGINE
+
+Buat media builder.
+
+Jenis:
+
+- Image.
+- Infographic.
+- Video.
+- Audio.
+- Animation.
+- Simulation.
+- Interactive diagram.
+- Interactive timeline.
+- Flashcard.
+- Hotspot.
+
+Setiap media dapat:
+
+- Generate.
+- Upload.
+- Edit.
+- Preview.
+- Replace.
+- Delete.
+- Download.
+- Assign to module.
+
+Media AI harus melalui API backend yang aman jika menggunakan API key.
+
+Jangan menanam API key rahasia pada frontend.
+
+Jika media generation API tidak tersedia, gunakan fallback yang transparan.
+
+---
+
+# 13. VIDEO LEARNING ENGINE
+
+Buat video builder.
+
+Input:
+
+- Materi.
+- Indikator.
+- Durasi.
+- Target siswa.
+- Bahasa.
+- Style.
+- Storyboard.
+
+Output:
+
+- Video script.
+- Narration.
+- Scene.
+- Visual description.
+- Text overlay.
+- Subtitle.
+- Prompt video.
+- Scene sequence.
+
+Durasi default:
+
+3–5 menit.
+
+Video dapat:
+
+- Preview.
+- Upload.
+- Embed.
+- Replace.
+- Download jika tersedia.
+
+Jangan menampilkan video palsu yang sebenarnya tidak dibuat.
+
+---
+
+# 14. INTERACTIVE GAME ENGINE
+
+Buat game builder.
+
+Template:
+
+- Matching.
+- Memory.
+- Quiz.
+- Sorting.
+- Drag and drop.
+- Puzzle.
+- Maze.
+- Treasure hunt.
+- Escape room.
+- Mission.
+- Challenge.
+- Adventure.
+
+Game harus dapat dimainkan.
+
+Implementasikan:
+
+- Score.
+- Timer.
+- Level.
+- Feedback.
+- Reward.
+- Progress.
+- Game state.
+- Replay.
+- Completion.
+
+Game harus mengukur kompetensi terkait indikator.
+
+---
+
+# 15. EVALUATION ENGINE — 50 SOAL
+
+Buat engine evaluasi.
+
+Default setiap mata pelajaran:
+
+50 soal.
+
+Format default:
+
+20 PG.
+
+15 PGK MCMA.
+
+15 PGK kategori.
+
+Sistem harus mendukung perubahan distribusi soal.
+
+## PILIHAN GANDA
+
+- 4 opsi.
+- 1 jawaban benar.
+- Randomized option.
+- Feedback.
+- Explanation.
+
+## PGK MCMA
+
+- Multiple correct answers.
+- Checkbox.
+- Partial scoring configurable.
+- Feedback.
+
+## PGK KATEGORI
+
+Siswa mengategorikan pernyataan ke kategori yang sesuai.
+
+Contoh:
+
+- Benar / Salah.
+- Sesuai / Tidak Sesuai.
+- Kategori A / B.
+- Kategori berdasarkan indikator.
+
+Konfigurasi dapat berubah sesuai materi.
+
+## EVALUATION INTERFACE
+
+- 50 soal.
+- Pagination.
+- Question navigator.
+- Timer.
+- Flag question.
+- Autosave.
+- Resume.
+- Submit.
+- Review.
+- Confirmation.
+- Score.
+- Feedback.
+
+## SECURITY
+
+Kunci jawaban tidak boleh dikirim secara terbuka ke client selama assessment berlangsung.
+
+Gunakan server-side validation jika backend tersedia.
+
+Jika mode lokal digunakan, jelaskan bahwa perlindungan kunci jawaban bersifat terbatas.
+
+---
+
+# 16. ASSESSMENT ANALYTICS
+
+Analisis:
+
+- Score.
+- Accuracy.
+- Completion.
+- Time.
+- Indicator mastery.
+- Question difficulty.
+- Question performance.
+- Subject performance.
+- Cognitive level performance.
+
+Grafik:
+
+- Bar chart.
+- Line chart.
+- Pie chart.
+- Radar chart jika sesuai.
+- Progress chart.
+
+Analisis indikator:
+
+| Indikator | Jumlah Soal | Benar | Salah | Mastery |
+|---|---|---|---|---|
+
+Analisis siswa:
+
+- Kompetensi dikuasai.
+- Kompetensi belum dikuasai.
+- Kesalahan.
+- Rekomendasi.
+
+Analisis kelas:
+
+- Rata-rata.
+- Nilai tertinggi.
+- Nilai terendah.
+- Ketuntasan.
+- Distribusi.
+- Indikator terkuat.
+- Indikator terlemah.
+
+---
+
+# 17. ADAPTIVE LEARNING PATH
+
+Buat learning path otomatis.
+
+Jika siswa:
+
+85–100:
+
+- Pengayaan.
+- Challenge.
+- Proyek.
+- Higher-order thinking.
+
+70–84:
+
+- Penguatan.
+- Latihan tambahan.
+- Aktivitas interaktif.
+
+Di bawah 70:
+
+- Remedial.
+- Materi ulang.
+- Video.
+- Simulasi.
+- Guided practice.
+- Soal remedial.
+
+Threshold harus dapat diubah guru.
+
+Learning path harus berdasarkan hasil evaluasi dan indikator.
+
+Jangan sekadar mengulang materi yang sama.
+
+---
+
+# 18. REMEDIAL ENGINE
+
+Buat remedial otomatis.
+
+Input:
+
+- Hasil evaluasi.
+- Indikator lemah.
+- Kesalahan siswa.
+- Level kompetensi.
+
+Output:
+
+- Materi remedial.
+- Penjelasan sederhana.
+- Contoh.
+- Aktivitas.
+- Game.
+- Latihan.
+- 5–10 soal remedial.
+- Evaluasi ulang.
+
+Remedial tidak boleh sekadar menampilkan kunci jawaban evaluasi sebelumnya.
+
+---
+
+# 19. ENRICHMENT ENGINE
+
+Buat pengayaan otomatis.
+
+Output:
+
+- Challenge.
+- Proyek.
+- Eksplorasi.
+- HOTS.
+- Problem solving.
+- Creative task.
+- Mini research.
+- Collaborative activity.
+
+Pengayaan harus lebih menantang tetapi sesuai usia siswa.
+
+---
+
+# 20. STUDENT MANAGEMENT
+
+Buat fitur:
+
+- Import siswa.
+- CSV import.
+- Excel import.
+- Manual input.
+- Edit.
+- Delete.
+- Class management.
+- Student profile.
+- Learning history.
+- Assessment history.
+- Learning path.
+
+Data siswa:
+
+- Nama.
+- Nomor siswa.
+- Kelas.
+- Status.
+
+Jangan mengumpulkan data sensitif yang tidak diperlukan.
+
+---
+
+# 21. TEACHER DASHBOARD
+
+Guru dapat:
+
+- Mengelola project.
+- Mengelola mata pelajaran.
+- Mengelola kisi-kisi.
+- Mengedit materi.
+- Mengedit soal.
+- Mengelola media.
+- Mengelola game.
+- Mengelola siswa.
+- Menjalankan evaluasi.
+- Melihat hasil.
+- Membuat remedial.
+- Membuat pengayaan.
+- Mengunduh laporan.
+
+Dashboard harus memiliki filter:
+
+- Kelas.
+- Mata pelajaran.
+- Project.
+- Siswa.
+- Indikator.
+- Waktu.
+
+---
+
+# 22. REPORT ENGINE
+
+Buat laporan:
+
+## LAPORAN SISWA
+
+- Identitas.
+- Mata pelajaran.
+- Skor.
+- Ketuntasan.
+- Indikator.
+- Kompetensi.
+- Analisis.
+- Rekomendasi.
+
+## LAPORAN KELAS
+
+- Daftar siswa.
+- Nilai.
+- Rata-rata.
+- Ketuntasan.
+- Distribusi.
+- Indikator.
+
+## LAPORAN INDIKATOR
+
+- Indikator.
+- Jumlah siswa.
+- Persentase penguasaan.
+- Persentase belum menguasai.
+- Rekomendasi.
+
+Export:
+
+- PDF.
+- XLSX.
+- CSV.
+
+---
+
+# 23. EXPORT MPI
+
+Buat sistem export.
+
+Output:
+
+- Project JSON.
+- Question bank JSON.
+- CSV.
+- Excel.
+- PDF.
+- Media package.
+- HTML package.
+- ZIP package.
+- H5P package jika implementasi dan format H5P benar-benar didukung.
+
+Export HTML harus memungkinkan materi berjalan dengan fitur yang sesuai.
+
+Export H5P harus menggunakan struktur H5P yang valid, content.json, library dependencies, metadata, dan packaging engine yang sesuai.
+
+Jangan hanya mengganti ekstensi ZIP menjadi .h5p.
+
+Jika H5P engine belum tersedia, buat status feature unavailable dan dokumentasikan keterbatasan, jangan mengklaim hasil valid.
+
+---
+
+# 24. AI API MANAGEMENT
+
+Buat API settings.
+
+- API provider.
+- API configuration.
+- API status.
+- Test connection.
+- Usage.
+- Error.
+- Rate limit.
+- Token estimation.
+- Retry.
+
+Gunakan secure backend.
+
+API key:
+
+- Jangan hardcode.
+- Jangan expose di frontend.
+- Jangan expose di source code publik.
+- Jangan log secret.
+- Gunakan environment variable atau secure server-side secret management.
+
+Buat abstraction:
+
+AIProvider.
+
+Support struktur modular sehingga provider dapat diganti.
+
+---
+
+# 25. UI/UX DESIGN SYSTEM
+
+Gunakan desain:
+
+- Modern EdTech.
+- Clean.
+- Premium.
+- Friendly.
+- Child-centered.
+- Professional teacher dashboard.
+
+Palet:
+
+- Primary: Teal / Blue.
+- Secondary: Sky blue.
+- Accent: Orange.
+- Background: White / Light gray.
+- Dark mode optional.
+
+Gunakan:
+
+- Cards.
+- Sidebar.
+- Responsive layout.
+- Dashboard charts.
+- Progress bars.
+- Stepper.
+- Dialog.
+- Tabs.
+- Toast.
+- Skeleton.
+- Loading states.
+- Empty states.
+- Error states.
+
+Dashboard guru berbeda dari learning interface siswa.
+
+Student UI:
+
+- Ceria.
+- Tidak terlalu padat.
+- Icon-friendly.
+- Gamified.
+- Easy navigation.
+
+Teacher UI:
+
+- Professional.
+- Analytical.
+- Efficient.
+- Data-oriented.
+
+---
+
+# 26. TECHNICAL ARCHITECTURE
+
+Bangun aplikasi dengan arsitektur modular.
+
+Pisahkan:
+
+- Frontend.
+- Backend/API.
+- Database.
+- AI services.
+- File processing.
+- Media services.
+- Assessment engine.
+- Analytics.
+- Export engine.
+
+Gunakan stack yang kompatibel dengan lingkungan Google AI Studio Build.
+
+Prioritaskan:
+
+- React.
+- TypeScript.
+- Component-based architecture.
+- Reusable components.
+- Secure API abstraction.
+- Firebase integration when available.
+- IndexedDB for offline/local data.
+- Responsive design.
+
+Jangan membuat semua kode dalam satu file.
+
+Gunakan struktur modular:
+
+src/
+
+components/
+
+pages/
+
+features/
+
+agents/
+
+services/
+
+database/
+
+types/
+
+utils/
+
+hooks/
+
+workflows/
+
+media/
+
+assessment/
+
+analytics/
+
+export/
+
+config/
+
+Gunakan typed data model.
+
+Gunakan error handling.
+
+Gunakan reusable components.
+
+Gunakan asynchronous processing.
+
+Gunakan modular state management.
+
+---
+
+# 27. SYSTEM RELIABILITY
+
+Implementasikan:
+
+- Autosave.
+- Error boundary.
+- Loading states.
+- Retry.
+- Checkpoint.
+- Data recovery.
+- Offline state.
+- Network detection.
+- Duplicate prevention.
+- Validation.
+- Audit log.
+- Version history.
+
+Jika proses AI gagal:
+
+- Jangan kehilangan data.
+- Simpan output terakhir.
+- Tampilkan error.
+- Berikan retry.
+- Berikan resume.
+
+---
+
+# 28. QA AND TESTING ENGINE
+
+Buat pengujian otomatis.
+
+## TEST 1 — PROJECT
+
+- Create.
+- Edit.
+- Save.
+- Delete.
+- Restore.
+
+## TEST 2 — DOCUMENT
+
+- Upload.
+- Preview.
+- Extract.
+- Mapping.
+- Validation.
+
+## TEST 3 — QUESTION
+
+- Generate.
+- Save.
+- Edit.
+- Delete.
+- Validate.
+- Duplicate detection.
+
+## TEST 4 — ASSESSMENT
+
+- Start.
+- Answer.
+- Autosave.
+- Timer.
+- Submit.
+- Score.
+
+## TEST 5 — ANALYTICS
+
+- Calculate score.
+- Calculate mastery.
+- Class analysis.
+- Indicator analysis.
+
+## TEST 6 — ADAPTIVE
+
+- Remedial.
+- Enrichment.
+- Learning path.
+
+## TEST 7 — EXPORT
+
+- PDF.
+- CSV.
+- Excel.
+- JSON.
+- ZIP.
+
+## TEST 8 — RESPONSIVE
+
+- Desktop.
+- Tablet.
+- Mobile.
+
+## TEST 9 — SECURITY
+
+- API key.
+- Data exposure.
+- Answer key exposure.
+- Authentication.
+- Role permissions.
+
+---
+
+# 29. ACCEPTANCE CRITERIA
+
+Aplikasi dinyatakan berhasil apabila:
+
+1. Dashboard berfungsi.
+2. Project dapat dibuat.
+3. Project dapat disimpan.
+4. Dokumen dapat diunggah.
+5. Dokumen dapat diproses.
+6. Kisi-kisi dapat dipetakan.
+7. Materi dapat dihasilkan.
+8. Materi dapat diedit.
+9. Multimedia dapat ditambahkan.
+10. Bank soal dapat dihasilkan.
+11. Soal dapat divalidasi.
+12. Evaluasi dapat dijalankan.
+13. Siswa dapat menjawab.
+14. Skor dapat dihitung.
+15. Analytics dapat dihasilkan.
+16. Remedial dapat dibuat.
+17. Pengayaan dapat dibuat.
+18. Laporan dapat dihasilkan.
+19. Data dapat disimpan.
+20. Data dapat dipulihkan.
+21. Aplikasi responsive.
+22. Error ditangani.
+23. Workflow dapat dijalankan.
+24. Progress dapat ditampilkan.
+25. Aplikasi bukan sekadar prototype visual.
+
+---
+
+# 30. BUILD STRATEGY
+
+Jangan mencoba membangun semua fitur sekaligus dengan satu proses yang tidak terkontrol.
+
+Implementasikan secara bertahap tetapi dalam satu aplikasi yang konsisten.
+
+PHASE 1:
+
+- UI.
+- Dashboard.
+- Project management.
+- Database.
+- Upload dokumen.
+- Document analyzer.
+
+PHASE 2:
+
+- Curriculum mapping.
+- Instructional design.
+- Material generator.
+- Multimedia library.
+
+PHASE 3:
+
+- Question generator.
+- Question validator.
+- Question bank.
+- 50 questions per subject.
+
+PHASE 4:
+
+- Learning player.
+- Interactive activities.
+- Game engine.
+
+PHASE 5:
+
+- Assessment.
+- Timer.
+- Autosave.
+- Scoring.
+- Feedback.
+
+PHASE 6:
+
+- Analytics.
+- Adaptive learning.
+- Remedial.
+- Enrichment.
+
+PHASE 7:
+
+- Workflow editor.
+- AI orchestrator.
+- Batch generation.
+- Retry.
+- Checkpoint.
+
+PHASE 8:
+
+- Export.
+- PDF.
+- Excel.
+- CSV.
+- HTML.
+- ZIP.
+- H5P packaging if feasible.
+
+PHASE 9:
+
+- QA.
+- Testing.
+- Security.
+- Responsive.
+- Optimization.
+
+Jika aplikasi sudah memiliki fitur pada fase tertentu, jangan menghapus atau membangun ulang fitur tersebut tanpa alasan.
+
+---
+
+# 31. INSTRUCTIONS FOR GOOGLE AI STUDIO BUILD
+
+Mulai dengan menganalisis seluruh spesifikasi.
+
+Selanjutnya:
+
+1. Buat struktur aplikasi.
+2. Implementasikan core architecture.
+3. Implementasikan database.
+4. Implementasikan UI.
+5. Implementasikan project manager.
+6. Implementasikan document engine.
+7. Implementasikan AI agents.
+8. Implementasikan generator.
+9. Implementasikan evaluation engine.
+10. Implementasikan analytics.
+11. Implementasikan export.
+12. Implementasikan QA.
+
+Jangan berhenti hanya pada perencanaan.
+
+Buat file kode nyata.
+
+Buat komponen nyata.
+
+Buat logika nyata.
+
+Buat data model nyata.
+
+Buat workflow nyata.
+
+Buat halaman yang dapat digunakan.
+
+Jika ada fitur yang membutuhkan API eksternal, implementasikan abstraction, konfigurasi, error handling dan fallback.
+
+Jika ada keterbatasan lingkungan, jangan mengklaim fitur telah berfungsi.
+
+Prioritaskan aplikasi yang stabil, dapat diuji dan dapat dikembangkan.
+
+---
+
+# 32. FINAL BUILD REQUIREMENT
+
+Hasil akhir harus menjadi:
+
+**MPI AI LEARNING PLATFORM — BELAJAR CERDAS KELAS V SD NEGERI 1 PUJIHARJO**
+
+Platform pembelajaran digital yang memiliki:
+
+- AI Document Analyzer.
+- Curriculum Mapping.
+- Instructional Designer.
+- Multimedia Generator.
+- Question Generator.
+- Question Validator.
+- Game Generator.
+- AI Agent Orchestrator.
+- Visual Workflow Editor.
+- Project Manager.
+- Student Learning Player.
+- Assessment Engine.
+- Adaptive Learning.
+- Remedial Engine.
+- Enrichment Engine.
+- Learning Analytics.
+- Report Generator.
+- Export Engine.
+- Secure API Architecture.
+- Database.
+- Responsive UI.
+- Quality Assurance.
+
+Pastikan aplikasi memiliki alur kerja yang dapat diuji dari awal sampai akhir.
+
+**JANGAN HANYA MEMBUAT UI. BANGUN LOGIKA DAN FUNGSI APLIKASI.**
+
+Mulai implementasi sekarang.

@@ -1,0 +1,6 @@
+{
+  "name": "MPI Belajar Cerdas Kelas 5 — SD Negeri 1 Pujiharjo",
+  "description": "Platform Multimedia Pembelajaran Interaktif (MPI), permainan edukatif, latihan, bank soal 350 butir Evaluasi ASAS, dan dashboard analitik guru untuk Kelas V SD Negeri 1 Pujiharjo, Tirtoyudo, Malang.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

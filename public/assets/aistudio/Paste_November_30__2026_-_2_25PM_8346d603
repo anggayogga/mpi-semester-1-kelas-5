@@ -1,0 +1,1484 @@
+# MASTER PROMPT FINAL V2.1
+## MPI AI SCHOOL LEARNING HUB
+### SMART STUDENT MANAGEMENT • AI CLASSROOM • HOMEROOM • MULTI-SUBJECT LEARNING
+
+**INSTRUKSI UTAMA UNTUK GOOGLE AI STUDIO BUILD**
+
+Saya ingin melanjutkan dan meningkatkan aplikasi MPI AI SCHOOL LEARNING HUB yang sudah dibangun sebelumnya. Implementasikan V2.1 secara menyeluruh dengan mengintegrasikan data siswa Kelas V SD Negeri 1 Pujiharjo, manajemen wali kelas, seluruh mata pelajaran, pembelajaran, asesmen, AI Tutor, pengelompokan siswa, remedial, pengayaan, portofolio, dan analitik pembelajaran.
+
+**JANGAN MEMBUAT APLIKASI BARU DARI NOL.**
+
+Gunakan project, kode, database, struktur, UI, fitur, modul, dan sistem yang sudah ada. Lakukan audit terlebih dahulu terhadap versi sebelumnya, kemudian tingkatkan dan integrasikan fitur-fitur baru secara terstruktur tanpa merusak fitur yang telah berfungsi.
+
+---
+
+# 1. AUDIT DAN PENGEMBANGAN PROJECT EXISTING
+
+Lakukan audit menyeluruh terhadap aplikasi yang sudah dibangun.
+
+Identifikasi:
+
+- Struktur aplikasi dan komponen.
+- Database dan struktur tabel.
+- Sistem login dan role.
+- Modul pembelajaran.
+- Modul AI Agent.
+- Modul AI Tutor.
+- Modul Generator MPI.
+- Modul LMS.
+- Modul asesmen.
+- Modul analitik.
+- Modul pengelolaan siswa.
+- Modul pengelolaan guru.
+- Modul kelas.
+- Modul jadwal.
+- Modul materi pembelajaran.
+- Modul tugas.
+- Modul portofolio.
+- Modul kalender pendidikan.
+- Modul penyimpanan file.
+- Integrasi API.
+- Modul yang masih berupa mockup.
+- Modul yang belum memiliki backend.
+- Modul yang belum terhubung dengan database.
+
+### Prinsip pengembangan
+
+1. Pertahankan seluruh fitur existing.
+2. Jangan menghapus data yang sudah tersimpan.
+3. Jangan membuat database baru jika database existing masih dapat digunakan.
+4. Jangan membuat fitur duplikat.
+5. Lakukan migrasi database secara aman.
+6. Integrasikan fitur baru ke navigasi yang sudah ada.
+7. Gunakan database real, bukan data simulasi.
+8. Semua tombol harus berfungsi.
+9. Semua formulir harus terhubung dengan penyimpanan data.
+10. Semua modul harus terintegrasi satu sama lain.
+11. Jika terdapat fitur yang sudah tersedia, tingkatkan fitur tersebut, bukan menggantinya.
+12. Lakukan pengujian setelah implementasi.
+
+---
+
+# 2. IDENTITAS APLIKASI
+
+Nama aplikasi:
+
+**MPI AI SCHOOL LEARNING HUB**
+
+Nama sekolah:
+
+**SD NEGERI 1 PUJIHARJO**
+
+Kelas yang dikelola:
+
+**KELAS V**
+
+Fase:
+
+**FASE C**
+
+Tahun pembelajaran:
+
+**2026/2027**
+
+Pengguna utama:
+
+- Administrator.
+- Kepala sekolah.
+- Guru kelas.
+- Guru mata pelajaran.
+- Siswa.
+- Orang tua/wali (modul dapat diaktifkan secara bertahap).
+
+Aplikasi harus menjadi sistem pengelolaan kelas digital yang terintegrasi, bukan hanya dashboard statistik.
+
+---
+
+# 3. INTEGRASI MASTER DATA SISWA KELAS V
+
+Buat Student Master Data sebagai sumber data tunggal seluruh modul.
+
+Masukkan data siswa berikut:
+
+| No | Nama Siswa | NIS |
+|---|---|---|
+| 1 | ABRAHAM GALIARTA GEOFANI | 4401 |
+| 2 | ACHMAD ADZAM RAZENDRA | 4402 |
+| 3 | AFIKA RIZKY AULIA | 4403 |
+| 4 | AHMAD MAULANA ARIF | 4404 |
+| 5 | AIRINDY HABILDA BELINA | 4405 |
+| 6 | ALCIKO GIBRAN FERNANDES | 4406 |
+| 7 | ALDO BHARITO PUTRA | Belum tersedia |
+| 8 | ANGGIN JOVINA | 4407 |
+| 9 | ARYA ARDI PRIMADANI | 4408 |
+| 10 | ASILLA DEWI SAPUTRI | 4409 |
+| 11 | AURIN DEBILIA PUTRI | 4410 |
+| 12 | CICCIO KINOS SETIAWAN | 4411 |
+| 13 | CITRA AULIA ZAHRA | 4412 |
+| 14 | DERA AYU AZHARA | 4413 |
+| 15 | ELKI YOANDA SAPUTRA | 4414 |
+| 16 | ENJU TIARA ANGELINA | 4415 |
+| 17 | FITRIA NUR JANAH | 4417 |
+| 18 | GISKA ANINDITA KHAIRINNISWA | 4429 |
+| 19 | IMAM GHOZALI TIMUR | 4418 |
+| 20 | IQNI CELCIA FITRI | 4419 |
+| 21 | JEO RENDI IRWANSYAH | 4428 |
+| 22 | JEREMY VALEN CHRISTIAN | 4421 |
+| 23 | JESILLA AYU DIYA | 4422 |
+| 24 | LAUNA RAISYA WILDA | 4423 |
+| 25 | ZIEL CATALA DESCAREGA | 4425 |
+
+### Ketentuan pengelolaan data
+
+- Total siswa awal harus berjumlah 25 siswa.
+- Data NIS yang tidak tersedia tidak boleh dibuat secara otomatis.
+- Nama siswa harus menjadi identitas utama.
+- Hindari duplikasi data siswa.
+- Data siswa dapat diedit oleh guru yang berwenang.
+- Data perubahan siswa harus tercatat.
+- Setiap siswa memiliki profil individual.
+- Data siswa menjadi referensi seluruh modul aplikasi.
+- Jangan menghapus siswa secara permanen tanpa konfirmasi.
+- Gunakan mekanisme arsip siswa.
+- Data pribadi dan data sensitif harus dilindungi.
+
+---
+
+# 4. STUDENT MASTER DATA CENTER
+
+Buat menu:
+
+**MANAJEMEN SISWA**
+
+Fitur:
+
+- Daftar siswa.
+- Profil siswa.
+- Tambah siswa.
+- Edit siswa.
+- Hapus/arsip siswa.
+- Import Excel.
+- Import CSV.
+- Import PDF jika didukung.
+- Export Excel.
+- Export CSV.
+- Export PDF.
+- Upload foto siswa.
+- Batch upload foto siswa.
+- Pencocokan foto berdasarkan nama atau NIS.
+- Validasi data.
+- Deteksi duplikasi.
+- Riwayat perubahan.
+- Pencarian siswa.
+- Filter siswa.
+- Pengelompokan siswa.
+- Statistik kelas.
+
+### Import Center
+
+Buat sistem import data yang dapat:
+
+1. Upload file.
+2. Membaca file.
+3. Menampilkan preview.
+4. Memetakan kolom.
+5. Memeriksa data kosong.
+6. Memeriksa duplikasi.
+7. Memeriksa format NIS.
+8. Menampilkan kesalahan.
+9. Memungkinkan perbaikan manual.
+10. Menampilkan jumlah data valid.
+11. Menampilkan jumlah data bermasalah.
+12. Meminta konfirmasi sebelum import.
+13. Menyimpan data ke database.
+14. Membuat laporan hasil import.
+
+---
+
+# 5. PROFIL INDIVIDUAL SISWA
+
+Setiap siswa memiliki halaman profil individual yang terintegrasi.
+
+### Informasi dasar
+
+- Foto siswa.
+- Nama.
+- NIS.
+- Kelas.
+- Tahun ajaran.
+- Kelompok belajar.
+- Informasi yang diperbolehkan sesuai hak akses.
+
+### Tab profil siswa
+
+1. Overview.
+2. Data siswa.
+3. Pembelajaran.
+4. Tugas.
+5. Asesmen.
+6. Nilai.
+7. Portofolio.
+8. Refleksi.
+9. Kelompok belajar.
+10. Remedial.
+11. Pengayaan.
+12. Catatan wali kelas.
+13. Riwayat perkembangan.
+
+### Student Learning Profile
+
+Sistem dapat menyimpan:
+
+- Minat siswa.
+- Preferensi belajar yang teramati.
+- Hasil asesmen diagnostik.
+- Perkembangan kompetensi.
+- Kebutuhan dukungan pembelajaran.
+- Hasil refleksi siswa.
+- Hasil proyek.
+- Karya siswa.
+- Catatan perkembangan.
+- Target belajar.
+
+AI tidak boleh membuat diagnosis psikologis, medis, atau label permanen terhadap siswa.
+
+---
+
+# 6. INTEGRASI SELURUH MATA PELAJARAN KELAS V
+
+Buat Subject Master yang mengintegrasikan seluruh mata pelajaran Kelas V SD Negeri 1 Pujiharjo.
+
+### Mata pelajaran wajib terintegrasi
+
+1. Bahasa Indonesia.
+2. Bahasa Inggris.
+3. Matematika.
+4. IPAS.
+5. Pendidikan Pancasila / PKN.
+6. Seni Budaya.
+7. PJOK.
+8. Pendidikan Agama Islam dan Budi Pekerti.
+9. Pendidikan Agama Kristen.
+10. Bahasa Jawa.
+
+### Ketentuan sistem mata pelajaran
+
+Setiap mata pelajaran memiliki:
+
+- Identitas mata pelajaran.
+- Guru pengampu.
+- Kelas.
+- Fase.
+- Semester.
+- CP.
+- TP.
+- ATP.
+- Materi pembelajaran.
+- Modul ajar.
+- Buku siswa.
+- Buku guru.
+- Kalender pembelajaran.
+- Jadwal pembelajaran.
+- Asesmen diagnostik.
+- Asesmen formatif.
+- Asesmen sumatif.
+- KKTP.
+- Tugas.
+- Proyek.
+- Portofolio.
+- Refleksi.
+- Analisis hasil belajar.
+- Remedial.
+- Pengayaan.
+
+### Pendidikan Pancasila / PKN
+
+Buat modul khusus Pendidikan Pancasila yang terintegrasi dengan:
+
+- CP.
+- TP.
+- ATP.
+- Modul ajar.
+- Materi.
+- Buku siswa.
+- Buku guru.
+- Asesmen.
+- KKTP.
+- Tugas.
+- Proyek.
+- Refleksi.
+- Portofolio.
+
+Tema pembelajaran dapat dikembangkan berdasarkan dokumen kurikulum yang diunggah, CP, TP, ATP, buku yang digunakan dan kebutuhan pembelajaran.
+
+AI harus mampu membantu guru:
+
+- Menyusun materi.
+- Menyusun modul ajar.
+- Membuat LKPD.
+- Membuat soal.
+- Membuat proyek.
+- Membuat permainan.
+- Membuat simulasi.
+- Membuat studi kasus.
+- Membuat refleksi.
+- Membuat asesmen.
+- Menganalisis hasil belajar.
+
+### Pendidikan Agama Islam dan Budi Pekerti
+
+Buat modul khusus PAI yang terintegrasi dengan:
+
+- CP.
+- TP.
+- ATP.
+- Modul ajar.
+- Buku siswa.
+- Buku guru.
+- Materi.
+- Asesmen diagnostik.
+- Asesmen formatif.
+- Asesmen sumatif.
+- KKTP.
+- Tugas.
+- Proyek.
+- Portofolio.
+- Refleksi.
+
+AI dapat membantu mengembangkan materi sesuai kurikulum, buku sumber dan tujuan pembelajaran.
+
+Materi dapat mencakup:
+
+- Al-Qur'an dan hadis.
+- Akidah.
+- Akhlak.
+- Fikih.
+- Sejarah peradaban Islam.
+- Praktik ibadah.
+- Pengembangan karakter.
+
+Gunakan sumber yang dapat dipertanggungjawabkan dan jangan mengarang dalil atau kutipan agama.
+
+### Pendidikan Agama Kristen
+
+Buat modul khusus Pendidikan Agama Kristen yang terintegrasi dengan:
+
+- CP.
+- TP.
+- ATP.
+- Modul ajar.
+- Buku siswa.
+- Buku guru.
+- Materi.
+- Asesmen diagnostik.
+- Asesmen formatif.
+- Asesmen sumatif.
+- KKTP.
+- Tugas.
+- Proyek.
+- Portofolio.
+- Refleksi.
+
+Materi dapat dikembangkan berdasarkan kurikulum dan buku sumber yang digunakan.
+
+AI dapat membantu:
+
+- Menyusun materi pembelajaran.
+- Membuat LKPD.
+- Membuat asesmen.
+- Membuat refleksi.
+- Membuat proyek.
+- Mengembangkan cerita pembelajaran.
+- Mengembangkan aktivitas kreatif.
+- Membuat simulasi pembelajaran.
+- Menganalisis perkembangan belajar.
+
+### Ketentuan pembelajaran agama
+
+- PAI dan Pendidikan Agama Kristen merupakan mata pelajaran yang berbeda.
+- Jangan menggabungkan konten PAI dan Kristen dalam satu materi yang sama.
+- Jangan mengasumsikan siswa mengikuti mata pelajaran agama tertentu berdasarkan nama.
+- Pengaturan siswa untuk mata pelajaran agama harus berdasarkan data dan penetapan sekolah yang sah.
+- Guru hanya dapat melihat data siswa yang sesuai dengan hak aksesnya.
+- Materi harus disesuaikan dengan agama dan mata pelajaran yang diajarkan.
+
+---
+
+# 7. SUBJECT MANAGEMENT CENTER
+
+Buat dashboard khusus:
+
+**MANAJEMEN MATA PELAJARAN**
+
+Fitur:
+
+- Daftar mata pelajaran.
+- Guru pengampu.
+- Jadwal.
+- CP.
+- TP.
+- ATP.
+- Modul ajar.
+- Materi.
+- Buku siswa.
+- Buku guru.
+- KKTP.
+- Asesmen.
+- Tugas.
+- Proyek.
+- Portofolio.
+- Refleksi.
+- Analitik.
+
+### Subject Dashboard
+
+Setiap mata pelajaran memiliki dashboard tersendiri.
+
+Contoh:
+
+**DASHBOARD IPAS**
+
+- Jumlah siswa.
+- Materi aktif.
+- Tugas.
+- Asesmen.
+- Rata-rata pencapaian.
+- Kompetensi tercapai.
+- Kompetensi belum tercapai.
+- Remedial.
+- Pengayaan.
+- Portofolio.
+- Proyek.
+
+Semua dashboard mata pelajaran menggunakan struktur yang sama tetapi memiliki konten, materi dan data masing-masing.
+
+---
+
+# 8. LEARNING MANAGEMENT SYSTEM (LMS)
+
+Integrasikan semua mata pelajaran ke LMS.
+
+Fitur:
+
+- Materi pembelajaran.
+- Video.
+- PDF.
+- Buku digital.
+- Presentasi.
+- Audio.
+- Gambar.
+- Simulasi.
+- Game pembelajaran.
+- MPI.
+- H5P.
+- LKPD.
+- Tugas.
+- Proyek.
+- Kuis.
+- Asesmen.
+- Refleksi.
+- Portofolio.
+
+### Student Learning Dashboard
+
+Setiap siswa dapat melihat:
+
+- Materi yang tersedia.
+- Tugas.
+- Jadwal.
+- Proyek.
+- Kuis.
+- Hasil asesmen yang diizinkan.
+- Progress belajar.
+- Portofolio.
+- Refleksi.
+- Aktivitas belajar.
+
+---
+
+# 9. AI TUTOR
+
+Buat AI Tutor yang terintegrasi dengan seluruh mata pelajaran.
+
+AI Tutor harus dapat:
+
+- Menjelaskan materi.
+- Menjawab pertanyaan siswa.
+- Memberikan petunjuk.
+- Membimbing pemecahan masalah.
+- Membuat contoh.
+- Membuat latihan.
+- Memberikan umpan balik.
+- Membantu refleksi.
+- Menyesuaikan tingkat kesulitan.
+- Mengembangkan pembelajaran interaktif.
+- Membantu siswa belajar mandiri.
+
+### AI Tutor harus memiliki mode
+
+- Mode belajar.
+- Mode bertanya.
+- Mode latihan.
+- Mode kuis.
+- Mode tantangan.
+- Mode refleksi.
+- Mode remedial.
+- Mode pengayaan.
+
+### Prinsip AI Tutor
+
+- Jangan selalu memberikan jawaban langsung.
+- Gunakan metode scaffolding.
+- Berikan petunjuk bertahap.
+- Gunakan bahasa yang sesuai usia siswa kelas V.
+- Hindari konten yang tidak sesuai usia.
+- Jangan menampilkan data siswa lain.
+- Jangan menggunakan data pribadi siswa sebagai prompt yang tidak diperlukan.
+
+---
+
+# 10. AI TEACHER ASSISTANT
+
+Buat AI Assistant untuk guru.
+
+AI dapat membantu:
+
+- Membuat modul ajar.
+- Membuat materi.
+- Membuat LKPD.
+- Membuat soal.
+- Membuat rubrik.
+- Membuat proyek.
+- Membuat video pembelajaran.
+- Membuat MPI.
+- Membuat game.
+- Membuat simulasi.
+- Membuat H5P.
+- Membuat presentasi.
+- Membuat asesmen.
+- Membuat analisis hasil belajar.
+- Membuat laporan.
+- Membuat refleksi pembelajaran.
+- Membuat rekomendasi remedial.
+- Membuat rekomendasi pengayaan.
+
+### AI Assistant harus memahami konteks
+
+- SD Negeri 1 Pujiharjo.
+- Kelas V.
+- Fase C.
+- Tahun ajaran.
+- Mata pelajaran.
+- CP.
+- TP.
+- ATP.
+- KKTP.
+- Materi.
+- Data siswa.
+- Hasil asesmen.
+- Tugas.
+- Proyek.
+- Portofolio.
+
+AI harus menggunakan data yang relevan dan diizinkan, bukan mengarang data.
+
+---
+
+# 11. SMART STUDENT GROUPING ENGINE
+
+Buat AI Grouping Engine.
+
+Fitur pembentukan kelompok:
+
+- Kelompok acak.
+- Kelompok jumlah anggota sama.
+- Kelompok heterogen.
+- Kelompok homogen berdasarkan kebutuhan aktivitas.
+- Kelompok remedial.
+- Kelompok pengayaan.
+- Kelompok proyek.
+- Kelompok minat.
+- Kelompok kolaborasi.
+- Kelompok berdasarkan hasil asesmen.
+- Kelompok berdasarkan tujuan pembelajaran.
+- Kelompok manual oleh guru.
+
+### Grouping Engine
+
+Guru dapat mengatur:
+
+- Mata pelajaran.
+- Tujuan pembelajaran.
+- Jumlah kelompok.
+- Jumlah anggota.
+- Kriteria pengelompokan.
+- Kompetensi yang ingin dikembangkan.
+- Preferensi guru.
+- Pengecualian.
+- Siswa yang tidak boleh berada dalam kelompok yang sama jika ada alasan pedagogis yang sah.
+
+AI menghasilkan:
+
+- Daftar kelompok.
+- Anggota.
+- Alasan pengelompokan.
+- Tujuan kelompok.
+- Aktivitas yang disarankan.
+- Peran anggota.
+- Rekomendasi proyek.
+
+Guru tetap memiliki kontrol untuk mengedit dan menyetujui hasil grouping.
+
+---
+
+# 12. GROUP MANAGEMENT
+
+Buat menu:
+
+**KELOMPOK BELAJAR**
+
+Fitur:
+
+- Membuat kelompok.
+- Edit kelompok.
+- Menghapus kelompok.
+- Mengarsipkan kelompok.
+- Menambah anggota.
+- Menghapus anggota.
+- Memindahkan siswa.
+- Menetapkan ketua kelompok.
+- Menetapkan peran.
+- Menetapkan tugas.
+- Menetapkan proyek.
+- Menampilkan progress kelompok.
+- Menampilkan aktivitas kelompok.
+- Menampilkan portofolio kelompok.
+- Menampilkan hasil asesmen kelompok.
+
+Kelompok dapat disimpan berdasarkan mata pelajaran dan proyek.
+
+---
+
+# 13. WALI KELAS DASHBOARD
+
+Buat dashboard utama wali kelas.
+
+Nama menu:
+
+**DASHBOARD WALI KELAS V**
+
+Dashboard harus menampilkan data aktual dari database.
+
+### Ringkasan kelas
+
+- Total siswa.
+- Data siswa lengkap.
+- Data siswa belum lengkap.
+- Kelompok belajar.
+- Tugas aktif.
+- Tugas belum selesai.
+- Asesmen.
+- Progress pembelajaran.
+- Portofolio.
+- Remedial.
+- Pengayaan.
+- Proyek.
+- Refleksi.
+
+### Dashboard perkembangan siswa
+
+Tampilkan:
+
+- Nama siswa.
+- Foto.
+- Progress pembelajaran.
+- Tugas.
+- Asesmen.
+- Kompetensi.
+- Portofolio.
+- Refleksi.
+- Rekomendasi tindak lanjut.
+
+### Dashboard perkembangan mata pelajaran
+
+Tampilkan seluruh mata pelajaran:
+
+- Bahasa Indonesia.
+- Bahasa Inggris.
+- Matematika.
+- IPAS.
+- Pendidikan Pancasila.
+- Seni Budaya.
+- PJOK.
+- PAI.
+- Pendidikan Agama Kristen.
+- Bahasa Jawa.
+
+Guru dapat melihat perkembangan berdasarkan:
+
+- Mata pelajaran.
+- Tujuan pembelajaran.
+- Kompetensi.
+- Asesmen.
+- Semester.
+- Siswa.
+- Kelompok.
+
+---
+
+# 14. ANALYTICS DAN LEARNING INTELLIGENCE
+
+Buat sistem analitik pembelajaran.
+
+### Student Analytics
+
+- Progress siswa.
+- Kompetensi.
+- Hasil asesmen.
+- Tugas.
+- Portofolio.
+- Refleksi.
+- Perkembangan dari waktu ke waktu.
+
+### Class Analytics
+
+- Pencapaian kelas.
+- Distribusi hasil belajar.
+- Kompetensi yang belum tercapai.
+- Kompetensi yang sudah tercapai.
+- Kesulitan umum.
+- Tugas.
+- Aktivitas.
+- Proyek.
+- Progress kelas.
+
+### Subject Analytics
+
+Analisis untuk setiap mata pelajaran:
+
+- Pencapaian tujuan pembelajaran.
+- Hasil asesmen.
+- Kompetensi yang perlu ditingkatkan.
+- Kompetensi yang sudah tercapai.
+- Siswa yang memerlukan dukungan.
+- Siswa yang membutuhkan pengayaan.
+- Rekomendasi aktivitas.
+
+### AI Learning Analytics
+
+AI dapat memberikan rekomendasi berdasarkan data aktual:
+
+- Strategi pembelajaran.
+- Remedial.
+- Pengayaan.
+- Pengelompokan.
+- Aktivitas.
+- Materi tambahan.
+- Tindak lanjut.
+
+### Ketentuan analitik
+
+- Tidak membuat data fiktif.
+- Tidak membuat ranking permanen siswa.
+- Tidak memberi label negatif.
+- Tidak menganggap nilai sebagai satu-satunya indikator perkembangan.
+- Menampilkan dasar rekomendasi.
+- Guru tetap menentukan tindak lanjut.
+
+---
+
+# 15. REMEDIAL DAN PENGAYAAN
+
+Buat sistem:
+
+**REMEDIAL & ENRICHMENT CENTER**
+
+### Remedial
+
+AI membantu:
+
+- Mengidentifikasi kompetensi yang belum tercapai.
+- Menganalisis kesulitan.
+- Menyusun materi remedial.
+- Menyusun latihan.
+- Membuat LKPD.
+- Membuat video.
+- Membuat simulasi.
+- Membuat game.
+- Membuat asesmen ulang.
+- Menyusun rekomendasi pembelajaran.
+
+### Pengayaan
+
+AI membantu:
+
+- Menyusun aktivitas lanjutan.
+- Membuat proyek.
+- Membuat tantangan.
+- Membuat eksplorasi.
+- Membuat penelitian sederhana.
+- Membuat eksperimen.
+- Membuat karya.
+- Membuat pembelajaran kolaboratif.
+
+### Ketentuan
+
+Remedial dan pengayaan harus berdasarkan data pembelajaran, bukan asumsi AI.
+
+---
+
+# 16. PORTOFOLIO SISWA
+
+Buat Student Portfolio Center.
+
+Portofolio meliputi:
+
+- Karya siswa.
+- Tugas.
+- Proyek.
+- Foto aktivitas.
+- Video.
+- LKPD.
+- Hasil asesmen.
+- Refleksi.
+- Capaian kompetensi.
+- Perkembangan belajar.
+
+### Portfolio Dashboard
+
+- Portfolio individual.
+- Portfolio kelompok.
+- Portfolio mata pelajaran.
+- Portfolio semester.
+- Portfolio proyek.
+
+Fitur:
+
+- Upload.
+- Preview.
+- Download.
+- Edit.
+- Kategori.
+- Tag.
+- Tanggal.
+- Mata pelajaran.
+- Tujuan pembelajaran.
+- Refleksi.
+
+---
+
+# 17. REFLECTION CENTER
+
+Buat sistem refleksi.
+
+### Refleksi siswa
+
+- Apa yang saya pelajari?
+- Apa yang sudah saya pahami?
+- Apa yang belum saya pahami?
+- Apa yang paling menarik?
+- Apa kesulitan saya?
+- Apa yang akan saya lakukan selanjutnya?
+
+### Refleksi guru
+
+- Tujuan pembelajaran.
+- Aktivitas.
+- Hasil.
+- Tantangan.
+- Keterlibatan siswa.
+- Strategi.
+- Tindak lanjut.
+
+### AI Reflection Assistant
+
+AI membantu menyusun refleksi berdasarkan data yang relevan, tetapi tidak menggantikan refleksi autentik guru maupun siswa.
+
+---
+
+# 18. CATATAN WALI KELAS
+
+Buat menu:
+
+**CATATAN WALI KELAS**
+
+Fitur:
+
+- Catatan perkembangan.
+- Catatan pembelajaran.
+- Catatan perilaku positif.
+- Catatan komunikasi.
+- Catatan tindak lanjut.
+- Catatan kegiatan.
+- Catatan prestasi.
+- Catatan kebutuhan dukungan.
+
+### Prinsip
+
+- Catatan bersifat faktual.
+- Catatan dapat dikategorikan.
+- Catatan tidak memberikan diagnosis.
+- Catatan sensitif dibatasi.
+- Tidak semua catatan ditampilkan kepada siswa atau orang tua.
+- Guru memiliki kontrol atas akses.
+
+---
+
+# 19. AUTOMATED CLASSROOM WORKFLOW
+
+Buat workflow otomatis yang terintegrasi.
+
+### Workflow 1 — Student Data
+
+- Validasi data.
+- Deteksi data kosong.
+- Deteksi duplikasi.
+- Laporan data siswa.
+
+### Workflow 2 — Learning Monitoring
+
+- Monitoring tugas.
+- Monitoring asesmen.
+- Monitoring kompetensi.
+- Monitoring portofolio.
+
+### Workflow 3 — Assessment Analysis
+
+- Analisis hasil.
+- Analisis kompetensi.
+- Analisis kesulitan.
+- Rekomendasi.
+
+### Workflow 4 — Grouping
+
+- Analisis kebutuhan.
+- Pembentukan kelompok.
+- Rekomendasi aktivitas.
+- Persetujuan guru.
+
+### Workflow 5 — Remedial
+
+- Identifikasi kompetensi.
+- Penyusunan materi.
+- Latihan.
+- Asesmen ulang.
+
+### Workflow 6 — Enrichment
+
+- Identifikasi kompetensi.
+- Tantangan.
+- Proyek.
+- Aktivitas lanjutan.
+
+### Workflow 7 — Portfolio
+
+- Pengumpulan karya.
+- Kategorisasi.
+- Progress.
+- Refleksi.
+
+### Workflow 8 — Homeroom Report
+
+- Ringkasan kelas.
+- Ringkasan siswa.
+- Progress.
+- Tindak lanjut.
+
+### Workflow 9 — Subject Integration
+
+- Integrasi CP.
+- TP.
+- ATP.
+- Materi.
+- Tugas.
+- Asesmen.
+- Portfolio.
+
+### Workflow 10 — AI Assistant
+
+- Membaca data sesuai izin.
+- Membuat analisis.
+- Membuat rekomendasi.
+- Membuat laporan.
+- Menjalankan tindakan yang memerlukan persetujuan guru.
+
+---
+
+# 20. DATABASE DAN ARSITEKTUR
+
+Integrasikan dengan database existing.
+
+Jika belum tersedia struktur yang memadai, tambahkan tabel atau collection berikut dengan mempertahankan data existing:
+
+- users
+- roles
+- schools
+- classes
+- students
+- student_profiles
+- student_learning_profiles
+- student_subject_enrollments
+- subjects
+- subject_teachers
+- schedules
+- calendars
+- learning_cp
+- learning_tp
+- learning_atp
+- learning_modules
+- learning_materials
+- books
+- assignments
+- assignment_submissions
+- assessments
+- assessment_results
+- learning_competencies
+- student_competency_progress
+- student_groups
+- student_group_members
+- group_activities
+- group_projects
+- portfolios
+- portfolio_items
+- reflections
+- homeroom_notes
+- remedial_plans
+- enrichment_plans
+- ai_interactions
+- ai_recommendations
+- audit_logs
+
+### Database requirements
+
+- Relasi antar tabel jelas.
+- Data siswa menjadi sumber data tunggal.
+- Relasi mata pelajaran.
+- Relasi guru.
+- Relasi kelas.
+- Relasi semester.
+- Relasi tugas.
+- Relasi asesmen.
+- Relasi portfolio.
+- Relasi kelompok.
+- Relasi perkembangan kompetensi.
+- Audit trail.
+- Permission control.
+- Backup.
+- Data persistence.
+
+---
+
+# 21. IMPORT DAN EXPORT CENTER
+
+Buat sistem Import/Export terintegrasi.
+
+### Import
+
+- Excel.
+- CSV.
+- PDF jika didukung.
+- Data siswa.
+- Materi.
+- Tugas.
+- Asesmen.
+- Nilai.
+- Portfolio.
+
+### Export
+
+- Excel.
+- CSV.
+- PDF.
+
+### Laporan yang dapat diekspor
+
+- Daftar siswa.
+- Profil siswa.
+- Data kelas.
+- Data kelompok.
+- Progress belajar.
+- Analisis asesmen.
+- Analisis mata pelajaran.
+- Remedial.
+- Pengayaan.
+- Portofolio.
+- Laporan wali kelas.
+
+Format laporan harus rapi, profesional, dan siap dicetak.
+
+---
+
+# 22. UI/UX
+
+Gunakan desain modern, profesional, responsif dan ramah guru SD.
+
+### Design direction
+
+- Dashboard modern.
+- Sidebar navigation.
+- Responsive desktop.
+- Responsive tablet.
+- Responsive mobile.
+- Cards.
+- Data tables.
+- Charts.
+- Progress indicators.
+- Student cards.
+- Subject cards.
+- Group cards.
+- Search.
+- Filters.
+- Modal.
+- Dialog.
+- Notification.
+- Loading state.
+- Empty state.
+- Error state.
+- Success state.
+
+### Navigasi utama
+
+1. Dashboard.
+2. Wali Kelas.
+3. Data Siswa.
+4. Mata Pelajaran.
+5. LMS.
+6. AI Tutor.
+7. AI Teacher Assistant.
+8. AI Generator.
+9. Kelompok Belajar.
+10. Asesmen.
+11. Tugas.
+12. Remedial.
+13. Pengayaan.
+14. Portofolio.
+15. Refleksi.
+16. Analitik.
+17. Catatan Wali Kelas.
+18. Kalender.
+19. Import/Export.
+20. Pengaturan.
+
+Navigasi dapat disesuaikan dengan struktur existing, tetapi seluruh modul harus tersedia dan terintegrasi.
+
+---
+
+# 23. SECURITY DAN PRIVACY
+
+Implementasikan:
+
+- Role-based access control.
+- Permission management.
+- Data privacy.
+- Audit log.
+- Data protection.
+- Secure authentication.
+- Session management.
+- File access control.
+- Data export restrictions.
+- Privacy protection for students.
+
+### AI Privacy
+
+- AI hanya mengakses data yang diperlukan.
+- AI tidak boleh mengakses data yang tidak memiliki izin.
+- AI tidak boleh menampilkan data siswa lain.
+- Data sensitif tidak dikirim ke AI tanpa kebutuhan dan kontrol.
+- NIK atau data sensitif lain tidak dimasukkan ke AI context.
+- Penggunaan data siswa untuk AI harus sesuai dengan izin dan kebijakan sekolah.
+- AI tidak mengambil keputusan final mengenai siswa.
+
+---
+
+# 24. PHASED IMPLEMENTATION
+
+Implementasikan secara bertahap agar project tidak rusak.
+
+### PHASE 1 — AUDIT & FOUNDATION
+
+- Audit project.
+- Audit database.
+- Audit fitur.
+- Audit navigasi.
+- Audit API.
+- Audit role.
+- Audit modul.
+- Audit persistence.
+- Identifikasi masalah.
+- Buat rencana migrasi.
+
+### PHASE 2 — STUDENT MASTER DATA
+
+- Import 25 siswa.
+- Profil siswa.
+- Data siswa.
+- Foto siswa.
+- Student database.
+- Student dashboard.
+- Import Center.
+- Export Center.
+
+### PHASE 3 — SUBJECT INTEGRATION
+
+Integrasikan 10 mata pelajaran:
+
+- Bahasa Indonesia.
+- Bahasa Inggris.
+- Matematika.
+- IPAS.
+- Pendidikan Pancasila.
+- Seni Budaya.
+- PJOK.
+- Pendidikan Agama Islam.
+- Pendidikan Agama Kristen.
+- Bahasa Jawa.
+
+Integrasikan:
+
+- CP.
+- TP.
+- ATP.
+- Modul ajar.
+- Materi.
+- Buku.
+- Jadwal.
+- Tugas.
+- Asesmen.
+- KKTP.
+
+### PHASE 4 — WALI KELAS DASHBOARD
+
+- Dashboard kelas.
+- Dashboard siswa.
+- Progress.
+- Monitoring.
+- Analitik.
+- Catatan wali kelas.
+
+### PHASE 5 — LMS & AI TUTOR
+
+- Materi.
+- Tugas.
+- Kuis.
+- Video.
+- Game.
+- Simulasi.
+- AI Tutor.
+- Learning tracking.
+
+### PHASE 6 — GROUPING ENGINE
+
+- Grouping.
+- Group management.
+- Collaborative learning.
+- Project-based learning.
+- Activity monitoring.
+
+### PHASE 7 — ASSESSMENT & ANALYTICS
+
+- Assessment.
+- Assessment analysis.
+- Competency tracking.
+- KKTP.
+- Learning analytics.
+
+### PHASE 8 — REMEDIAL & ENRICHMENT
+
+- Remedial.
+- Enrichment.
+- AI recommendations.
+- Follow-up learning.
+
+### PHASE 9 — PORTFOLIO & REFLECTION
+
+- Portfolio.
+- Reflection.
+- Student learning journey.
+
+### PHASE 10 — AUTOMATION
+
+- Classroom workflow.
+- AI automation.
+- Teacher assistant.
+- Report automation.
+
+### PHASE 11 — SECURITY & FINAL TESTING
+
+- Role.
+- Permission.
+- Privacy.
+- Database.
+- Persistence.
+- UI.
+- API.
+- Testing.
+- Bug fixing.
+
+---
+
+# 25. ACCEPTANCE TEST
+
+Lakukan pengujian minimal 60 skenario.
+
+### Student Data
+
+- 25 siswa berhasil dimasukkan.
+- Data tersimpan.
+- Data tidak duplikat.
+- Data dapat diedit.
+- Data dapat dicari.
+- Data dapat diarsipkan.
+- Profil individual tersedia.
+
+### Subjects
+
+- 10 mata pelajaran tersedia.
+- Pendidikan Pancasila tersedia.
+- PAI tersedia.
+- Pendidikan Agama Kristen tersedia.
+- Setiap mata pelajaran memiliki dashboard.
+- Materi dapat disimpan.
+- Tugas dapat disimpan.
+- Asesmen dapat disimpan.
+
+### Dashboard
+
+- Data aktual tampil.
+- Statistik aktual.
+- Progress siswa.
+- Progress mata pelajaran.
+- Data kelompok.
+- Data remedial.
+- Data pengayaan.
+
+### Grouping
+
+- Kelompok dapat dibuat.
+- Kelompok dapat diedit.
+- Anggota dapat dipindahkan.
+- Grouping AI berfungsi.
+- Guru dapat menyetujui.
+
+### LMS
+
+- Materi dapat dibuat.
+- Materi dapat diakses.
+- Tugas dapat dibuat.
+- Tugas dapat dikumpulkan.
+- Progress dapat direkam.
+
+### AI
+
+- AI Tutor berfungsi.
+- AI Teacher Assistant berfungsi.
+- AI dapat menggunakan konteks mata pelajaran.
+- AI dapat menggunakan data yang diizinkan.
+- AI tidak membuat data fiktif.
+- AI tidak menampilkan data pribadi yang tidak diizinkan.
+
+### Analytics
+
+- Analisis aktual.
+- Progress aktual.
+- Rekomendasi berdasarkan data.
+- Remedial berdasarkan data.
+- Pengayaan berdasarkan data.
+
+### Portfolio
+
+- Upload berfungsi.
+- Data tersimpan.
+- Portfolio dapat diakses sesuai izin.
+- Portfolio dapat diekspor.
+
+### Security
+
+- Role berfungsi.
+- Permission berfungsi.
+- Data siswa terlindungi.
+- Audit log berfungsi.
+
+### Persistence
+
+- Refresh halaman tidak menghilangkan data.
+- Data tersimpan pada database.
+- Tidak menggunakan mockup sebagai data utama.
+- Migrasi tidak menghapus data existing.
+
+---
+
+# 26. FINAL BUILD DIRECTIVE
+
+Sekarang lakukan pengembangan terhadap project MPI AI SCHOOL LEARNING HUB yang sudah ada.
+
+Urutan tindakan:
+
+1. Audit seluruh project.
+2. Identifikasi fitur yang sudah berfungsi.
+3. Identifikasi fitur yang belum berfungsi.
+4. Identifikasi fitur yang belum terintegrasi.
+5. Identifikasi database.
+6. Buat rencana migrasi.
+7. Implementasikan Master Data 25 siswa.
+8. Integrasikan seluruh 10 mata pelajaran.
+9. Pastikan Pendidikan Pancasila, PAI, dan Pendidikan Agama Kristen terintegrasi secara penuh.
+10. Integrasikan semua mata pelajaran dengan LMS.
+11. Integrasikan semua mata pelajaran dengan AI Tutor.
+12. Integrasikan semua mata pelajaran dengan AI Teacher Assistant.
+13. Integrasikan seluruh mata pelajaran dengan asesmen.
+14. Integrasikan seluruh mata pelajaran dengan remedial dan pengayaan.
+15. Integrasikan seluruh mata pelajaran dengan portofolio.
+16. Integrasikan seluruh mata pelajaran dengan analitik.
+17. Implementasikan dashboard wali kelas.
+18. Implementasikan grouping engine.
+19. Implementasikan portfolio.
+20. Implementasikan reflection center.
+21. Implementasikan classroom workflow.
+22. Implementasikan import/export.
+23. Implementasikan security.
+24. Implementasikan persistence.
+25. Lakukan pengujian.
+26. Perbaiki error.
+27. Buat laporan hasil implementasi.
+
+**JANGAN HANYA MEMBUAT UI.**
+
+Implementasikan:
+
+- Frontend.
+- Backend.
+- Database.
+- API.
+- Authentication.
+- Authorization.
+- Data persistence.
+- AI integration.
+- Workflow.
+- File storage.
+- Analytics.
+- Testing.
+
+Jika pekerjaan terlalu besar untuk sekali implementasi, selesaikan per phase secara berurutan, simpan perubahan, dan lanjutkan ke phase berikutnya tanpa mengulang dari awal.
+
+Jangan menghapus fitur existing.
+
+Jangan menggunakan mock data sebagai pengganti database.
+
+Jangan menyatakan fitur selesai apabila belum berfungsi.
+
+Pada akhir implementasi, tampilkan:
+
+- Fitur yang berhasil.
+- Fitur yang belum selesai.
+- Database yang digunakan.
+- Migrasi yang dilakukan.
+- Modul yang terintegrasi.
+- Mata pelajaran yang terintegrasi.
+- Hasil pengujian.
+- Error yang ditemukan.
+- Error yang sudah diperbaiki.
+- Rekomendasi pengembangan berikutnya.
+
+**TARGET AKHIR:**
+
+MPI AI SCHOOL LEARNING HUB V2.1 menjadi sistem digital terintegrasi untuk mengelola 25 siswa Kelas V SD Negeri 1 Pujiharjo, seluruh 10 mata pelajaran, pembelajaran, asesmen, AI Tutor, AI Teacher Assistant, pengelompokan, remedial, pengayaan, portofolio, refleksi, analitik dan administrasi wali kelas dengan database nyata, sistem keamanan, serta workflow pembelajaran yang saling terhubung.
